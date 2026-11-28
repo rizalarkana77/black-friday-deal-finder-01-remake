@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DropWatch — Black Friday Price Radar</title>
+<meta name="description" content="Real Black Friday and Cyber Monday deals, found and price-checked by an agent, each scored 0–100 on whether the drop is really worth it. Search and filter by category, store, discount and budget.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+        <rect x="2" y="2" width="44" height="44" rx="12" fill="#0f766e"/>
+        <circle cx="24" cy="24" r="3.2" fill="#ffffff"/>
+        <path d="M24 24 L35 13" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+        <path d="M12 24a12 12 0 0 1 12-12M14.5 31.5a9 9 0 0 1 0-15" fill="none" stroke="#99f6e4" stroke-width="2.6" stroke-linecap="round"/>
+        <circle cx="31" cy="19" r="2.2" fill="#fbbf24"/>
+        <circle cx="18" cy="30" r="2" fill="#fbbf24"/>
+      </svg>
+      <div>
+        <h1>DropWatch</h1>
+        <p class="tagline">Black Friday price radar — every drop scored 0–100.</p>
+      </div>
+    </div>
+    <dl class="stats" id="stats" aria-label="Deal summary"></dl>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="controls" aria-label="Search and filters">
+    <div class="control grow">
+      <label for="q">Search deals</label>
+      <input id="q" type="search" placeholder="Try “OLED”, “SSD”, “Watch”…" autocomplete="off">
+    </div>
+    <div class="control">
+      <label for="cat">Category</label>
+      <select id="cat"></select>
+    </div>
+    <div class="control">
+      <label for="store">Store</label>
+      <select id="store"></select>
+    </div>
+    <div class="control">
+      <label for="min">Minimum discount</label>
+      <select id="min">
+        <option value="0">Any discount</option>
+        <option value="30">30% or more</option>
+        <option value="45">45% or more</option>
+        <option value="60">60% or more</option>
+      </select>
+    </div>
+    <div class="control">
+      <label for="budget">Budget</label>
+      <select id="budget">
+        <option value="0">Any price</option>
+        <option value="25">Under $25</option>
+        <option value="50">Under $50</option>
+        <option value="100">Under $100</option>
+        <option value="250">Under $250</option>
+      </select>
+    </div>
+    <div class="control">
+      <label for="minscore">Minimum Deal Score</label>
+      <select id="minscore">
+        <option value="0">Any score</option>
+        <option value="55">55+ Solid drop</option>
+        <option value="70">70+ Strong drop</option>
+        <option value="85">85+ Exceptional drop</option>
+      </select>
+    </div>
+    <div class="control">
+      <label for="sort">Sort by</label>
+      <select id="sort">
+        <option value="score">Highest Deal Score</option>
+        <option value="discount">Biggest discount</option>
+        <option value="saving">Biggest saving ($)</option>
+        <option value="price-asc">Lowest price</option>
+        <option value="price-desc">Highest price</option>
+        <option value="name">Name A–Z</option>
+      </select>
+    </div>
+  </section>
+
+  <div class="toolbar">
+    <p class="result-count" id="result-count" role="status"></p>
+    <button type="button" class="basket-btn" id="basket-btn" aria-expanded="false" aria-controls="basket-panel">Basket <span id="basket-count">0</span></button>
+  </div>
+
+  <section class="basket-panel" id="basket-panel" aria-label="Basket" hidden>
+    <h2>Your basket</h2>
+    <p class="basket-empty" id="basket-empty">No deals in the basket yet. Use “Add to basket” on any card to total what you would pay versus the usual prices.</p>
+    <ul class="basket-list" id="basket-list"></ul>
+    <dl class="basket-totals" id="basket-totals" hidden>
+      <div><dt>You pay</dt><dd id="basket-pay">$0</dd></div>
+      <div><dt>Usual total</dt><dd id="basket-usual">$0</dd></div>
+      <div><dt>You save</dt><dd id="basket-save">$0</dd></div>
+    </dl>
+    <button type="button" class="basket-clear" id="basket-clear">Clear basket</button>
+  </section>
+
+  <section class="grid" id="grid" aria-label="Deals"></section>
+
+  <p class="empty" id="empty" hidden>No deals match those filters. Try clearing the search, lowering the minimum score, or widening the budget.</p>
+
+  <section class="how" aria-labelledby="how-title">
+    <h2 id="how-title">How the Deal Score works</h2>
+    <p>Every price here was found and checked by an agent against a live deals source on
+    <strong id="checked-date">28 Nov 2026</strong>. The Deal Score (0–100) is computed from two things only:
+    how deep the cut is, and how many dollars it saves. A deep cut on a big ticket scores highest;
+    a shallow cut scores low even on an expensive item.</p>
+    <ul class="legend">
+      <li><span class="tier t-exceptional">85–99 · Exceptional drop</span> Deep cut and a large saving. Rare — act fast, stock goes first.</li>
+      <li><span class="tier t-strong">70–84 · Strong drop</span> Well worth it if you wanted the item anyway.</li>
+      <li><span class="tier t-solid">55–69 · Solid drop</span> A genuine saving, not a doorbuster.</li>
+      <li><span class="tier t-fair">40–54 · Fair drop</span> Modest. Fine at the price; no rush.</li>
+      <li><span class="tier t-modest">0–39 · Modest drop</span> Small cut. Check the live price before you buy.</li>
+    </ul>
+    <p>The bar under each price shows the sale price against the usual price, so the drop reads at a
+    glance. Prices move fast during Black Friday and Cyber Monday — the store link on each card is the
+    place to confirm the live price before you buy.</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>DropWatch — a static site with no network requests. Deals data lives in
+    <code>app/deals.js</code>; sources and method are documented in the repository’s
+    <code>DOSSIER.md</code>.</p>
+  </div>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
